@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "components": {
+    "CTRL": {
+      "label": "Motion controller",
+      "ports": {"E0": {"label": "Motor socket"}}
+    },
+    "M1": {"label": "Feed motor"}
+  },
+  "cables": {
+    "H1": {
+      "ends": [{"component": "CTRL", "port": "E0"}, {"component": "M1"}]
+    }
+  }
+}

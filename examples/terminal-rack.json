@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "components": {
+    "EXT1": {
+      "kind": "external", "label": "Control supply",
+      "terminals": {"1": {"label": "+V"}, "2": {"label": "COM"}}
+    },
+    "TB1": {
+      "kind": "rack", "label": "Field terminals",
+      "terminals": {"1": {"label": "+V"}, "2": {"label": "COM"}, "3": {"label": "COM"}}
+    },
+    "U1": {
+      "label": "Controller",
+      "terminals": {"1": {"label": "VCC"}, "2": {"label": "GND"}, "7": {"label": "GND"}}
+    }
+  },
+  "wires": {
+    "W1": {"ends": [{"component": "EXT1", "terminal": "1"}, {"component": "TB1", "terminal": "1", "side": "a"}], "colors": ["red"]},
+    "W2": {"ends": [{"component": "EXT1", "terminal": "2"}, {"component": "TB1", "terminal": "2", "side": "a"}], "colors": ["black"]},
+    "W3": {"ends": [{"component": "TB1", "terminal": "1", "side": "b"}, {"component": "U1", "terminal": "1"}], "colors": ["red"]},
+    "W4": {"ends": [{"component": "TB1", "terminal": "2", "side": "b"}, {"component": "U1", "terminal": "2"}], "colors": ["black"]},
+    "W5": {"ends": [{"component": "TB1", "terminal": "3", "side": "b"}, {"component": "U1", "terminal": "7"}], "colors": ["black"]}
+  },
+  "jumper_bars": {"JB1": {"rack": "TB1", "side": "b", "positions": ["2", "3"]}}
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "components": {
+    "J1": {
+      "label": "Supply plug",
+      "terminals": {"1": {"label": "L"}, "2": {"label": "N"}, "3": {"label": "PE"}}
+    },
+    "PS1": {
+      "label": "Power supply",
+      "ports": {"AC": {"label": "AC inlet", "terminals": ["1", "2", "3"]}},
+      "terminals": {"1": {}, "2": {}, "3": {}, "+V": {}, "0V": {}}
+    },
+    "U1": {"label": "DC load", "terminals": {"+V": {}, "0V": {}}}
+  },
+  "cables": {"C1": {"colors": ["black"]}},
+  "wires": {
+    "W1": {
+      "cable": "C1", "colors": ["brown"],
+      "ends": [{"component": "J1", "terminal": "1"}, {"component": "PS1", "terminal": "1"}]
+    },
+    "W2": {
+      "cable": "C1", "colors": ["blue"],
+      "ends": [{"component": "J1", "terminal": "2"}, {"component": "PS1", "terminal": "2"}]
+    },
+    "W3": {
+      "cable": "C1", "colors": ["green", "yellow"],
+      "ends": [{"component": "J1", "terminal": "3"}, {"component": "PS1", "terminal": "3"}]
+    },
+    "W4": {
+      "colors": ["red"],
+      "ends": [{"component": "PS1", "terminal": "+V"}, {"component": "U1", "terminal": "+V"}]
+    },
+    "W5": {
+      "colors": ["black"],
+      "ends": [{"component": "PS1", "terminal": "0V"}, {"component": "U1", "terminal": "0V"}]
+    }
+  }
+}

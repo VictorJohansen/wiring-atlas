@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "components": {
+    "J1": {"label": "Source plug", "terminals": {"1": {"label": "Signal"}, "2": {"label": "Return"}}},
+    "J2": {"label": "Sensor plug", "terminals": {"1": {"label": "Signal"}, "2": {"label": "Return"}}}
+  },
+  "splices": {"S1": {}, "S2": {}},
+  "cables": {"C1": {"colors": ["black"]}, "C2": {"colors": ["gray"]}},
+  "wires": {
+    "W1": {"cable": "C1", "colors": ["green"], "ends": [{"component": "J1", "terminal": "1"}, {"splice": "S1"}]},
+    "W2": {"cable": "C2", "colors": ["yellow"], "ends": [{"splice": "S1"}, {"component": "J2", "terminal": "1"}]},
+    "W3": {"cable": "C1", "colors": ["white"], "ends": [{"component": "J1", "terminal": "2"}, {"splice": "S2"}]},
+    "W4": {"cable": "C2", "colors": ["white"], "ends": [{"splice": "S2"}, {"component": "J2", "terminal": "2"}]}
+  }
+}

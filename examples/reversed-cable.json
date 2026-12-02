@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "components": {
+    "J1": {
+      "label": "Panel plug",
+      "terminals": {
+        "1": {"label": "L"},
+        "2": {"label": "N"},
+        "3": {"label": "PE"}
+      }
+    },
+    "J2": {
+      "label": "Equipment inlet",
+      "terminals": {
+        "1": {"label": "PE"},
+        "2": {"label": "N"},
+        "3": {"label": "L"}
+      }
+    }
+  },
+  "cables": {"C1": {"colors": ["black"]}},
+  "wires": {
+    "W1": {
+      "ends": [{"component": "J1", "terminal": "1"}, {"component": "J2", "terminal": "3"}],
+      "cable": "C1", "core_id": "1", "colors": ["brown"]
+    },
+    "W2": {
+      "ends": [{"component": "J1", "terminal": "2"}, {"component": "J2", "terminal": "2"}],
+      "cable": "C1", "core_id": "2", "colors": ["blue"]
+    },
+    "W3": {
+      "ends": [{"component": "J1", "terminal": "3"}, {"component": "J2", "terminal": "1"}],
+      "cable": "C1", "core_id": "3", "colors": ["green", "yellow"]
+    }
+  }
+}

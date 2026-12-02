@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "components": {
+    "WALL": {"label": "Wall socket", "ports": {"out": {"label": "Outlet"}}},
+    "PS1": {
+      "label": "Laptop charger",
+      "ports": {"AC": {"label": "AC inlet", "terminals": ["1", "2", "3"]}},
+      "terminals": {"1": {}, "2": {}, "3": {}}
+    }
+  },
+  "cables": {
+    "CORD": {
+      "colors": ["black"],
+      "ends": [{"component": "WALL", "port": "out"}, {"component": "PS1", "port": "AC"}]
+    }
+  },
+  "wires": {
+    "W1": {"cable": "CORD", "colors": ["brown"], "ends": [
+      {"component": "WALL", "port": "out"}, {"component": "PS1", "terminal": "1"}
+    ]},
+    "W2": {"cable": "CORD", "colors": ["blue"], "ends": [
+      {"component": "WALL", "port": "out"}, {"component": "PS1", "terminal": "2"}
+    ]},
+    "W3": {"cable": "CORD", "colors": ["green", "yellow"], "ends": [
+      {"component": "WALL", "port": "out"}, {"component": "PS1", "terminal": "3"}
+    ]}
+  }
+}

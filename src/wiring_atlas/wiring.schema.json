@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Wiring Atlas document",
+  "type": "object",
+  "required": ["schema_version", "components"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": 1},
+    "components": {"type": "object", "propertyNames": {"$ref": "#/$defs/text"}, "additionalProperties": {"$ref": "#/$defs/component"}},
+    "wires": {"type": "object", "propertyNames": {"$ref": "#/$defs/text"}, "additionalProperties": {"$ref": "#/$defs/wire"}},
+    "cables": {"type": "object", "propertyNames": {"$ref": "#/$defs/text"}, "additionalProperties": {"$ref": "#/$defs/cable"}},
+    "splices": {"type": "object", "propertyNames": {"$ref": "#/$defs/text"}, "additionalProperties": {"$ref": "#/$defs/splice"}},
+    "jumper_bars": {"type": "object", "propertyNames": {"$ref": "#/$defs/text"}, "additionalProperties": {"$ref": "#/$defs/jumperBar"}}
+  },
+  "$defs": {
+    "text": {"type": "string", "pattern": "\\S"},
+    "optionalText": {"anyOf": [{"$ref": "#/$defs/text"}, {"type": "null"}]},
+    "colors": {"type": "array", "items": {"$ref": "#/$defs/text"}},
+    "positions": {"type": "array", "minItems": 2, "uniqueItems": true, "items": {"$ref": "#/$defs/text"}},
+    "terminal": {
+      "type": "object", "additionalProperties": false,
+      "properties": {"label": {"$ref": "#/$defs/optionalText"}}
+    },
+    "component": {
+      "type": "object", "additionalProperties": false, "required": ["label"],
+      "properties": {
+        "label": {"$ref": "#/$defs/text"},
+        "kind": {"enum": ["component", "rack", "external"]},
+        "description": {"$ref": "#/$defs/optionalText"},
+        "terminals": {"type": "object", "propertyNames": {"$ref": "#/$defs/text"}, "additionalProperties": {"$ref": "#/$defs/terminal"}},
+        "ports": {"type": "object", "propertyNames": {"$ref": "#/$defs/text"}, "additionalProperties": {"$ref": "#/$defs/port"}},
+        "internal_groups": {"type": "array", "items": {"$ref": "#/$defs/positions"}}
+      }
+    },
+    "port": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "label": {"$ref": "#/$defs/optionalText"},
+        "connector_type": {"$ref": "#/$defs/optionalText", "description": "Host-supplied designation for the physical connector, such as USB-C."},
+        "terminals": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/text"}}
+      }
+    },
+    "splice": {
+      "type": "object", "additionalProperties": false,
+      "properties": {"label": {"$ref": "#/$defs/optionalText"}}
+    },
+    "portEndpoint": {
+      "type": "object", "additionalProperties": false, "required": ["component", "port"],
+      "properties": {"component": {"$ref": "#/$defs/text"}, "port": {"$ref": "#/$defs/text"}}
+    },
+    "componentEndpoint": {
+      "type": "object", "additionalProperties": false, "required": ["component"],
+      "properties": {"component": {"$ref": "#/$defs/text"}}
+    },
+    "cableEndpoint": {
+      "oneOf": [{"$ref": "#/$defs/portEndpoint"}, {"$ref": "#/$defs/componentEndpoint"}]
+    },
+    "spliceEndpoint": {
+      "type": "object", "additionalProperties": false, "required": ["splice"],
+      "properties": {"splice": {"$ref": "#/$defs/text"}}
+    },
+    "endpoint": {
+      "type": "object", "additionalProperties": false, "required": ["component", "terminal"],
+      "properties": {
+        "component": {"$ref": "#/$defs/text"}, "terminal": {"$ref": "#/$defs/text"},
+        "side": {"enum": ["a", "b", null]}
+      }
+    },
+    "wire": {
+      "type": "object", "additionalProperties": false, "required": ["ends"],
+      "properties": {
+        "ends": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"oneOf": [{"$ref": "#/$defs/endpoint"}, {"$ref": "#/$defs/spliceEndpoint"}, {"$ref": "#/$defs/cableEndpoint"}]}},
+        "cable": {"$ref": "#/$defs/optionalText"}, "core_id": {"$ref": "#/$defs/optionalText"}, "colors": {"$ref": "#/$defs/colors"}
+      },
+      "if": {"properties": {"ends": {"contains": {"$ref": "#/$defs/cableEndpoint"}}}},
+      "then": {"required": ["cable"], "properties": {"cable": {"$ref": "#/$defs/text"}}}
+    },
+    "cable": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "colors": {"$ref": "#/$defs/colors"},
+        "ends": {"type": ["array", "null"], "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/cableEndpoint"}}
+      }
+    },
+    "jumperBar": {
+      "type": "object", "additionalProperties": false, "required": ["rack", "side", "positions"],
+      "properties": {"rack": {"$ref": "#/$defs/text"}, "side": {"enum": ["a", "b"]}, "positions": {"$ref": "#/$defs/positions"}}
+    }
+  }
+}
