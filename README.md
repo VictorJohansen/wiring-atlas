@@ -27,7 +27,7 @@ Open `build/first-diagram/reversed-cable-light.svg` in a browser. The same direc
 From the consuming project, add the tagged source with uv.
 
 ```sh
-uv add 'git+https://github.com/VictorJohansen/wiring-atlas-python.git@v0.6.4'
+uv add 'git+https://github.com/VictorJohansen/wiring-atlas.git@v0.6.4'
 ```
 
 To try your own checkout, use `uv add /path/to/wiring-atlas` from the consuming project. The [Python API guide](docs/python-api.md) shows how to load a file or dictionary, work with connection rows and render in memory.

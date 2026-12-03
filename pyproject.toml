@@ -13,7 +13,7 @@ requires-python = ">=3.11"
 dependencies = []
 
 [project.urls]
-Repository = "https://github.com/VictorJohansen/wiring-atlas-python"
+Repository = "https://github.com/VictorJohansen/wiring-atlas"
 
 [dependency-groups]
 dev = ["pytest>=8,<10", "ruff>=0.14,<1"]
