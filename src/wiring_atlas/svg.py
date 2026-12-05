@@ -151,6 +151,8 @@ def _stylesheet(p: _Palette) -> str:
         ".name{font-size:15px;font-weight:600}.label{font-size:14px}"
         ".pin,.code,.wire-label{font-family:'SFMono-Regular',Menlo,Consolas,monospace}"
         f".pin,.code{{font-size:12px;fill:{p.muted}}}.wire-label{{font-size:13px}}"
+        "[data-component-id]>text.code{-webkit-user-select:all;user-select:all;cursor:text}"
+        ".id-margin{white-space:pre;-webkit-user-select:none;user-select:none}"
     )
 
 
@@ -344,6 +346,20 @@ def _ports(group, component, box, p, selected, housings, bounds, plug_depths, wi
     return contact_groups
 
 
+def _component_id(group, right, baseline, key):
+    label = _text(group, right, baseline, key, style="code", align="end")
+    # SVG selection can jump to the device name when a drag ends in empty space.
+    # Two spaces at each edge catch short overruns without joining the selection.
+    for anchor in ("start", "end"):
+        margin = _el(label, "tspan", x=right, text_anchor=anchor, aria_hidden="true")
+        margin.set("class", "id-margin")
+        margin.text = "  "
+        if anchor == "end":
+            # Right-align this run to the ID. Its hidden text measures the real
+            # glyph advances, including when the browser substitutes a font.
+            _el(margin, "tspan", visibility="hidden").text = key
+
+
 def _component(
     parent,
     component: Component,
@@ -383,7 +399,7 @@ def _component(
     )
     _line(group, x + 1, y + 38, x + w - 1, y + 38, p.line)
     _text(group, x + 13, y + 24, component.label, style="name")
-    _text(group, x + w - 13, y + 24, component.id, style="code", align="end")
+    _component_id(group, x + w - 13, y + 24, component.id)
 
     if component.kind == "rack":
         for terminal in component.terminals:

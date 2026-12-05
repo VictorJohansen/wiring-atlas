@@ -39,7 +39,7 @@ Use the object's own ID as its map key. Model records are frozen dataclasses. Co
 | `render_markdown(circuit)` | A Markdown string. Optional columns and sections reflect the available physical records. Use the row functions to build your own columns. |
 | `render_svg(circuit, layout=None, *, theme="light", width=None, height=None, title="Wiring diagram", cutaway_ports=None)` | An SVG string. Omitting the layout places and routes the circuit automatically. See the [layout guide](layout.md) for sizing, themes and port selection. |
 
-The renderers return text for the caller to embed or write. To join SVG elements to host records, read the original IDs from the `data-component-id`, `data-wire-id`, `data-cable-id`, `data-splice-id` and `data-jumper-bar-id` attributes. Look up `data-port-id` and `data-terminal-id` within their component group. On a rack, `data-side` distinguishes the two contacts at the same position.
+The renderers return text for the caller to embed or write. To join SVG elements to host records, read the original IDs from the `data-component-id`, `data-wire-id`, `data-cable-id`, `data-splice-id` and `data-jumper-bar-id` attributes. A component header includes invisible spans around its ID for mouse selection, so flattening its text can duplicate the ID. Look up `data-port-id` and `data-terminal-id` within their component group. On a rack, `data-side` distinguishes the two contacts at the same position.
 
 ```python
 from wiring_atlas import load_wiring, render_markdown, render_svg

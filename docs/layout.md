@@ -2,6 +2,8 @@
 
 Call `render_svg(circuit)` for a drawing with automatic placement and routing. All geometry uses SVG user units. Positive x goes right and positive y goes down. The generated SVG has a transparent background. Use `theme="light"` or `theme="dark"`. Supply a positive numeric `width` or `height` in CSS pixels to scale the complete drawing proportionally. Supplying both fits the drawing inside that viewport and centers it.
 
+Open the SVG itself in a browser and click a component ID to select the whole identifier for copying. Names, terminal labels and wire labels support ordinary text selection.
+
 ## Cable endings
 
 ![Four cable endings. A jacket can enter a component directly or enter a plug seated in a port. Traced wires can land directly on component terminals or pass through the plug to their contacts.](images/four-cable-endings.svg)
